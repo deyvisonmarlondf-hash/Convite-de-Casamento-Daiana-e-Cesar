@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2d444d">
+<title>Diana &amp; César • 15.05.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<style>
+/* ===== Paleta ===== */
+:root{--marfim:#F5F0E8;--areia:#D8C8B2;--mar:#A9B9B5;--oceano:#536D78;--bronze:#8D735C;--bronze-t:#76604a;--noite:#2d444d;
+ --fn:'Pinyon Script','Brush Script MT',cursive;--ft:'Cormorant Garamond',Georgia,serif;--fx:'Jost',system-ui,sans-serif;
+ box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--marfim:#F5F0E8;--oceano:#536D78}}
+:root[data-theme="dark"]{--marfim:#F5F0E8;--oceano:#536D78}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--noite);font-family:var(--fx);font-weight:300;color:var(--oceano);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+[hidden]{display:none!important}
+#deck{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#trilho{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.pg{flex:0 0 100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;
+ padding:calc(56px + env(safe-area-inset-top,0px)) 28px calc(64px + env(safe-area-inset-bottom,0px));overflow:auto}
+.claro{background:var(--marfim) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.escuro{color:var(--marfim)}
+.escuro>svg.cena{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.escuro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,45,52,.15),rgba(30,45,52,.7));z-index:0;pointer-events:none}
+.pg>*:not(svg.cena){position:relative;z-index:1}
+.in{opacity:0;transform:translateY(16px);filter:blur(3px);transition:opacity 1.2s ease var(--d,0s),transform 1.2s ease var(--d,0s),filter 1.2s ease var(--d,0s)}
+.pg.on .in{opacity:1;transform:none;filter:none}
+.rot{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze-t)}
+.escuro .rot{color:var(--areia)}
+h2{font-family:var(--ft);font-weight:500;font-size:clamp(1.7rem,6.5vw,2.5rem);line-height:1.2;letter-spacing:.04em}
+.nomes{font-family:var(--fn);font-size:clamp(3.4rem,16vw,6rem);line-height:1.1;color:var(--marfim)}
+.claro .nomes{color:var(--bronze)}
+.frase{font-family:var(--ft);font-style:italic;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.55;max-width:420px}
+.data{font-family:var(--ft);font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.06em;font-variant-numeric:lining-nums}
+.fio{width:56px;height:1px;background:var(--bronze)}
+.escuro .fio{background:var(--areia)}
+.pequeno{font-size:.92rem;max-width:360px;line-height:1.6}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--bronze);border-radius:980px;padding:13px 30px;font-weight:400;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze-t);transition:background .25s,color .25s}
+.btn:hover{background:var(--bronze);color:var(--marfim)}
+.btn.cheio{background:var(--bronze);color:var(--marfim)}
+.btn.cheio:hover{background:var(--oceano);border-color:var(--oceano)}
+.escuro .btn{border-color:var(--marfim);color:var(--marfim)}
+.escuro .btn:hover{background:var(--marfim);color:var(--noite)}
+.cont{display:flex;gap:10px;justify-content:center}
+.cont div{min-width:68px;padding:12px 6px;border:1px solid var(--areia);border-radius:50% 50% 14px 14px/38% 38% 14px 14px;background:rgba(255,255,255,.35)}
+.cont b{display:block;font-family:var(--ft);font-size:1.9rem;font-weight:500;font-variant-numeric:lining-nums}
+.cont span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.chips{display:flex;gap:10px;justify-content:center}
+.chips i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(83,109,120,.3)}
+.cartao{width:min(340px,100%);border-radius:140px 140px 14px 14px;overflow:hidden;border:1px solid var(--areia);aspect-ratio:4/3.6}
+.cartao svg{width:100%;height:100%;display:block}
+.lista{list-style:none;display:grid;gap:10px;font-size:.95rem}
+.lista li::before{content:"✦";color:var(--bronze);margin-right:10px;font-size:.7rem}
+#dots{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:9px;z-index:20}
+#dots i{width:6px;height:6px;border-radius:50%;background:var(--bronze);opacity:.35;transition:.3s}
+#dots i.on{opacity:1;transform:scale(1.5)}
+#prox,#ant{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:25;width:44px;height:44px;border-radius:50%;border:1px solid var(--bronze);background:rgba(245,240,232,.85);color:var(--bronze-t);font-size:1.2rem}
+#prox{right:14px}#ant{left:14px}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(30,45,52,.7);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+.caixa{width:min(400px,100%);max-height:90svh;overflow:auto;background:var(--marfim);color:var(--oceano);border:1px solid var(--areia);border-radius:24px;padding:30px 24px;text-align:center;display:grid;gap:14px;animation:pop .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}}
+.caixa p{line-height:1.55;font-size:.95rem}
+.caixa form{display:grid;gap:14px;text-align:left}
+.caixa label{display:grid;gap:6px;font-size:.85rem}
+.caixa input[type=text],.caixa input[type=tel],.caixa input[type=number]{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--areia);background:#fff;color:var(--oceano)}
+.caixa input[aria-invalid=true]{border-color:#a04b3c}
+.erro{color:#8a3a2c;font-size:.8rem;min-height:1em}
+.opc{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--areia);border-radius:12px;cursor:pointer}
+.opc:has(input:checked){border-color:var(--bronze);background:rgba(141,115,92,.1)}
+fieldset{border:0;display:grid;gap:8px}legend{font-size:.85rem;margin-bottom:6px}
+.caixa .btn{width:100%;text-align:center}
+.onda{animation:ondas 9s ease-in-out infinite alternate}.onda.b{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes ondas{to{transform:translateX(-40px)}}
+@media (prefers-reduced-motion:reduce){.onda{animation:none}.in{transition-duration:.01s}#trilho{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<main id="deck"><div id="trilho">
+
+<!-- 1. ABERTURA -->
+<section class="pg escuro on" id="p0">
+  <div data-cena="cheia"></div>
+  <p class="rot in">Com a bênção de Deus e de nossas famílias</p>
+  <h1 class="nomes in">Diana &amp; César</h1>
+  <p class="frase in">Vamos nos casar!</p>
+  <p class="data in">15.05.2027</p>
+  <button class="btn in" id="abrir">Abrir convite</button>
+</section>
+
+<!-- 2. MENSAGEM -->
+<section class="pg claro">
+  <p class="rot in">Nossa mensagem</p>
+  <div class="fio in"></div>
+  <p class="frase in">“O amor nos trouxe até aqui, e agora queremos compartilhar com você um dos dias mais especiais das nossas vidas.”</p>
+  <p class="frase in">“Será uma alegria ter você conosco para celebrar o início da nossa história como família.”</p>
+  <p class="nomes in" style="font-size:2.6rem">Diana &amp; César</p>
+</section>
+
+<!-- 3. DATA + CONTAGEM -->
+<section class="pg claro">
+  <p class="rot in">Salve a data</p>
+  <p class="data in">15 de maio de 2027</p>
+  <p class="in">Sábado</p>
+  <div class="fio in"></div>
+  <p class="in">Cerimônia · <b style="font-weight:500">16h30</b><br>Recepção · <b style="font-weight:500">17h30</b></p>
+  <div class="cont in" id="cont" role="timer" aria-label="Contagem regressiva"></div>
+  <p class="pequeno in" style="opacity:.75">Horário de Brasília</p>
+</section>
+
+<!-- 4. LOCAL -->
+<section class="pg claro">
+  <p class="rot in">Onde o mar encontra o amor</p>
+  <h2 class="in">Vila Maré Serena</h2>
+  <div class="cartao in" data-cena="cartao"></div>
+  <p class="pequeno in">Praia do Sol, Estrada das Palmeiras, km 08<br>Costa Dourada – Bahia</p>
+  <button class="btn cheio in" id="bLocal">Como chegar</button>
+  <p class="pequeno in" style="opacity:.7;font-size:.8rem">Ilustração do local. O endereço é fictício.</p>
+</section>
+
+<!-- 5. DRESS CODE -->
+<section class="pg claro">
+  <p class="rot in">Dress code</p>
+  <h2 class="in">Esporte fino</h2>
+  <div class="fio in"></div>
+  <p class="frase in">Sugerimos roupas leves e elegantes, em harmonia com o cenário praiano. Para maior conforto, recomendamos evitar saltos finos devido à areia.</p>
+  <p class="rot in" style="margin-top:6px">Tons sugeridos</p>
+  <div class="chips in" aria-hidden="true"><i style="background:#F5F0E8"></i><i style="background:#D8C8B2"></i><i style="background:#A9B9B5"></i><i style="background:#536D78"></i><i style="background:#8D735C"></i></div>
+  <p class="pequeno in" style="opacity:.75">Linho, algodão e tecidos fluidos combinam com a brisa do mar.</p>
+</section>
+
+<!-- 6. RSVP -->
+<section class="pg claro">
+  <p class="rot in">Confirmação</p>
+  <h2 class="in">Sua presença é muito especial!</h2>
+  <p class="frase in">Estamos preparando tudo com muito carinho e queremos contar com você nesse momento tão importante.</p>
+  <button class="btn cheio in" id="bRsvp">Confirmar presença</button>
+</section>
+
+<!-- 7. PRESENTES + INFORMAÇÕES -->
+<section class="pg claro">
+  <p class="rot in">Um presente para nossa nova história</p>
+  <p class="frase in">Nosso maior presente é ter você conosco neste dia tão especial. Mas, se desejar nos presentear, preparamos algumas sugestões para essa nova etapa da nossa vida.</p>
+  <button class="btn in" id="bLista">Ver lista de presentes</button>
+  <div class="fio in" style="margin-top:6px"></div>
+  <p class="rot in">Informações importantes</p>
+  <ul class="lista in">
+    <li>Cerimônia ao ar livre</li>
+    <li>Chegar com 30 minutos de antecedência</li>
+    <li>Estacionamento disponível para convidados</li>
+    <li>Em caso de chuva, a cerimônia será transferida para a área coberta da Vila Maré Serena</li>
+  </ul>
+</section>
+
+<!-- 8. ENCERRAMENTO -->
+<section class="pg escuro" id="pfim">
+  <div data-cena="final"></div>
+  <p class="frase in">Esperamos você para celebrar conosco o começo de uma linda história.</p>
+  <p class="rot in">Com carinho</p>
+  <h2 class="nomes in">Diana &amp; César</h2>
+  <p class="data in">15.05.2027</p>
+  <button class="btn in" id="rever">Rever o convite</button>
+</section>
+
+</div></main>
+<button id="ant" aria-label="Página anterior" hidden>‹</button>
+<button id="prox" aria-label="Próxima página" hidden>›</button>
+<nav id="dots" aria-hidden="true"></nav>
+<div id="modal" role="dialog" aria-modal="true"><div class="caixa" id="caixa"></div></div>
+
+<script>
+/* ==========================================================================
+   CONFIGURAÇÕES — o que depende de integração fica aqui, desligado por padrão.
+   Nada é enviado enquanto estes campos estiverem vazios.
+   ========================================================================== */
+const CONFIG = {
+  DATA_EVENTO: "2027-05-15T16:30:00-03:00", // horário de Brasília
+  WHATSAPP: "",     // ex.: "5571999999999" → RSVP abre conversa com a mensagem pronta
+  WEBHOOK_URL: "",  // endpoint próprio (ex.: Google Apps Script) para receber as respostas
+  LISTA_LINK: ""    // link real da lista de presentes (vazio = botão ilustrativo)
+};
+
+const $ = s => document.querySelector(s), pad = n => String(n).padStart(2, '0');
+
+/* ---------- Cena ilustrada (SVG) — substitui fotos, que não carregam em páginas publicadas ---------- */
+function cena(modo) {
+  const pc = modo === 'cartao', fim = modo === 'final';
+  return `<svg class="cena" viewBox="0 0 400 ${pc ? 360 : 600}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="c${modo}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8aa0"/><stop offset=".45" stop-color="#e8a77f"/><stop offset="1" stop-color="#f6d7b0"/></linearGradient>
+    <linearGradient id="m${modo}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8590"/><stop offset="1" stop-color="#2d444d"/></linearGradient>
+    <radialGradient id="s${modo}"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#c${modo})"/>
+  <circle cx="200" cy="${pc ? 190 : 330}" r="120" fill="url(#s${modo})"/>
+  <circle cx="200" cy="${pc ? 190 : 330}" r="32" fill="#fff3d6"/>
+  <rect y="${pc ? 200 : 345}" width="400" height="300" fill="url(#m${modo})"/>
+  <g stroke="#fff3d6" stroke-opacity=".5" stroke-width="2"><path d="M170 ${pc ? 215 : 360}h60M180 ${pc ? 228 : 373}h40M185 ${pc ? 240 : 385}h30"/></g>
+  <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2">
+    <path class="onda" d="M-40 ${pc ? 262 : 430}q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+    <path class="onda b" d="M-40 ${pc ? 285 : 465}q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0"/></g>
+  <path d="M0 ${pc ? 310 : 505}q200-40 400 0V600H0z" fill="#d8c8b2"/>
+  <g transform="translate(${pc ? 0 : 0},${pc ? -150 : 0})">
+    <path d="M165 560V478a35 45 0 0 1 70 0V560" fill="none" stroke="#fff" stroke-width="3"/>
+    <g fill="#fff">${[[165,520],[168,495],[178,470],[200,452],[222,470],[232,495],[235,520],[190,458],[210,458]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</g>
+  </g>
+  <g stroke="#26342d" fill="#26342d" opacity=".9">
+    <path d="M40 ${pc ? 330 : 600}Q55 ${pc ? 250 : 470} 80 ${pc ? 210 : 400}" fill="none" stroke-width="5"/>
+    <path d="M80 ${pc ? 210 : 400}q-40-10-60 25q35-25 60-25zM80 ${pc ? 210 : 400}q10-40 45-45q-25 25-45 45zM80 ${pc ? 210 : 400}q40-5 55 30q-30-25-55-30zM80 ${pc ? 210 : 400}q-20-35-55-30q35 5 55 30z" stroke="none"/>
+  </g>
+  ${fim ? '<g fill="#26342d"><circle cx="268" cy="520" r="5"/><path d="M262 528h12l3 38h-18zM285 524a5 5 0 1 0 .1 0M279 532h12l3 34h-18z"/></g>' : ''}
+</svg>`;
+}
+document.querySelectorAll('[data-cena]').forEach(el => {
+  const m = el.dataset.cena;
+  if (m === 'cartao') el.innerHTML = cena(m); /* cartão do local mantém a moldura em arco */
+  else el.outerHTML = cena(m === 'cheia' ? 'capa' : m);
+});
+</script>
+<script>
+/* ---------- Carrossel horizontal ---------- */
+const pgs = [...document.querySelectorAll('.pg')], trilho = $('#trilho'), dots = $('#dots');
+dots.innerHTML = pgs.map(() => '<i></i>').join('');
+const dEl = [...dots.children];
+let atual = -1;
+pgs.forEach(p => p.querySelectorAll('.in').forEach((el, i) => el.style.setProperty('--d', (.4 + i * .13) + 's')));
+function ir(n) {
+  n = Math.max(0, Math.min(pgs.length - 1, n));
+  if (n === atual) return;
+  atual = n;
+  trilho.style.transform = `translateX(${-n * 100}%)`;
+  pgs.forEach((p, i) => p.classList.toggle('on', i === n));
+  dEl.forEach((x, i) => x.classList.toggle('on', i === n));
+  const claro = pgs[n].classList.contains('claro');
+  $('#prox').hidden = n === 0 || n === pgs.length - 1;
+  $('#ant').hidden = n === 0;
+  dEl.forEach(x => x.style.background = claro ? 'var(--bronze)' : 'var(--marfim)');
+  $('#ant').style.display = $('#prox').style.display = '';
+}
+$('#prox').onclick = () => ir(atual + 1);
+$('#ant').onclick = () => ir(atual - 1);
+$('#abrir').onclick = () => ir(1);
+$('#rever').onclick = () => ir(0);
+
+const deck = $('#deck'); let x0 = null, dx = 0;
+deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; trilho.style.transition = 'none'; }, { passive: true });
+deck.addEventListener('touchmove', e => { if (x0 === null) return; dx = e.touches[0].clientX - x0; trilho.style.transform = `translateX(calc(${-atual * 100}% + ${dx}px))`; }, { passive: true });
+deck.addEventListener('touchend', () => { if (x0 === null) return; x0 = null; trilho.style.transition = ''; const a = atual; trilho.style.transform = `translateX(${-a * 100}%)`; ir(Math.abs(dx) > 60 ? a + (dx < 0 ? 1 : -1) : a); });
+let tw = 0;
+deck.addEventListener('wheel', e => { const n = Date.now(), v = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0; if (n - tw < 900 || Math.abs(v) < 20) return; tw = n; ir(atual + (v > 0 ? 1 : -1)); }, { passive: true });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') fechar();
+  if ($('#modal').classList.contains('on')) return;
+  if (e.key === 'ArrowRight') ir(atual + 1);
+  if (e.key === 'ArrowLeft') ir(atual - 1);
+});
+ir(0);
+
+/* ---------- Contagem regressiva ---------- */
+const alvo = new Date(CONFIG.DATA_EVENTO);
+function conta() {
+  const dif = alvo - new Date(), el = $('#cont');
+  if (dif <= 0) { el.innerHTML = '<p class="frase">Hoje é o grande dia!</p>'; return; }
+  const v = [Math.floor(dif / 864e5), Math.floor(dif % 864e5 / 36e5), Math.floor(dif % 36e5 / 6e4), Math.floor(dif % 6e4 / 1e3)];
+  el.innerHTML = v.map((n, i) => `<div><b>${pad(n)}</b><span>${['Dias', 'Horas', 'Min', 'Seg'][i]}</span></div>`).join('');
+}
+conta(); setInterval(conta, 1000);
+
+/* ---------- Janelas (modal) ---------- */
+const modal = $('#modal'), caixa = $('#caixa');
+function fechar() { modal.classList.remove('on'); }
+modal.onclick = e => { if (e.target === modal) fechar(); };
+const abrirModal = h => { caixa.innerHTML = h; modal.classList.add('on'); const f = $('#fx'); if (f) f.onclick = fechar; };
+const botaoFechar = '<button class="btn" id="fx">Fechar</button>';
+
+$('#bLocal').onclick = () => abrirModal(`<p class="rot">Localização ilustrativa</p><h2>Vila Maré Serena</h2>
+  <p>Este local e este endereço são fictícios, criados apenas para este convite. Por isso o botão não direciona a nenhum mapa ou estabelecimento real.</p>
+  <p>Praia do Sol, Estrada das Palmeiras, km 08<br>Costa Dourada – Bahia</p>${botaoFechar}`);
+
+$('#bLista').onclick = () => {
+  if (CONFIG.LISTA_LINK) { window.open(CONFIG.LISTA_LINK, '_blank', 'noopener'); return; }
+  abrirModal(`<p class="rot">Botão ilustrativo</p><h2>Lista de presentes</h2>
+  <p>A lista de presentes ainda não foi vinculada a nenhuma loja ou serviço. Quando houver um link real, basta preenchê-lo em <b>CONFIG.LISTA_LINK</b>.</p>${botaoFechar}`);
+};
+
+/* ---------- RSVP com validação ---------- */
+$('#bRsvp').onclick = () => {
+  abrirModal(`<p class="rot">Confirmação de presença</p><h2>Sua presença é muito especial!</h2>
+  <form id="fr" novalidate>
+    <label>Nome completo<input type="text" name="nome" autocomplete="name"><span class="erro" data-e="nome"></span></label>
+    <label>Telefone / WhatsApp<input type="tel" name="tel" autocomplete="tel" placeholder="(00) 00000-0000"><span class="erro" data-e="tel"></span></label>
+    <fieldset><legend>Você vai?</legend>
+      <label class="opc"><input type="radio" name="res" value="sim"> Sim, estarei presente</label>
+      <label class="opc"><input type="radio" name="res" value="nao"> Não poderei comparecer</label>
+      <span class="erro" data-e="res"></span></fieldset>
+    <label id="lAc" hidden>Quantidade de acompanhantes<input type="number" name="ac" min="0" max="10" value="0"><span class="erro" data-e="ac"></span></label>
+    <button class="btn cheio" type="submit">Confirmar presença</button>
+  </form>${botaoFechar}`);
+  const fr = $('#fr');
+  fr.querySelectorAll('[name=res]').forEach(r => r.onchange = () => { $('#lAc').hidden = fr.res.value !== 'sim'; });
+  fr.onsubmit = e => {
+    e.preventDefault();
+    const nome = fr.nome.value.trim(), tel = fr.tel.value.trim(), res = fr.res.value, ac = res === 'sim' ? Number(fr.ac.value || 0) : 0;
+    const er = {};
+    if (nome.split(/\s+/).filter(Boolean).length < 2) er.nome = 'Informe nome e sobrenome.';
+    if (tel.replace(/\D/g, '').length < 10) er.tel = 'Informe um telefone com DDD.';
+    if (!res) er.res = 'Escolha uma opção.';
+    if (res === 'sim' && (!Number.isInteger(ac) || ac < 0 || ac > 10)) er.ac = 'Use um número de 0 a 10.';
+    fr.querySelectorAll('[data-e]').forEach(s => { s.textContent = er[s.dataset.e] || ''; const i = s.parentElement.querySelector('input'); if (i) i.setAttribute('aria-invalid', !!er[s.dataset.e]); });
+    if (Object.keys(er).length) return;
+    enviar({ nome, tel, res, ac });
+  };
+};
+
+function enviar(d) {
+  const resumo = `Olá! Aqui é ${d.nome} (${d.tel}). ${d.res === 'sim' ? 'Confirmo minha presença' + (d.ac ? ` com ${d.ac} acompanhante(s)` : '') : 'Infelizmente não poderei comparecer'} no casamento de Diana e César (15/05/2027).`;
+  const primeiro = d.nome.split(/\s+/)[0];
+  let status;
+  if (CONFIG.WEBHOOK_URL) {
+    fetch(CONFIG.WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...d, enviadoEm: new Date().toISOString() }) }).catch(() => {});
+    status = 'Sua resposta foi enviada ao endereço configurado (sem confirmação de recebimento).';
+  } else if (CONFIG.WHATSAPP) {
+    window.open(`https://wa.me/${CONFIG.WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(resumo)}`, '_blank', 'noopener');
+    status = 'Abrimos o WhatsApp com sua mensagem pronta. Falta apenas tocar em enviar.';
+  } else {
+    status = 'Atenção: o envio das confirmações ainda não foi configurado, então nenhum dado foi enviado. Copie sua resposta abaixo e mande aos noivos.';
+  }
+  const msg = d.res === 'sim'
+    ? `Que alegria, ${primeiro}! Será uma honra ter você conosco para celebrar o início da nossa história.`
+    : `Sentiremos sua falta, ${primeiro}, mas agradecemos de coração o carinho. Você estará em nossos pensamentos.`;
+  abrirModal(`<p class="nomes" style="color:var(--bronze);font-size:2.6rem">Obrigada!</p>
+    <p class="frase">${msg}</p><p class="pequeno" style="opacity:.8">${status}</p>
+    ${CONFIG.WEBHOOK_URL || CONFIG.WHATSAPP ? '' : '<button class="btn cheio" id="cp">Copiar minha resposta</button>'}
+    <p class="rot">Com carinho · Diana &amp; César</p>${botaoFechar}`);
+  const cp = $('#cp');
+  if (cp) cp.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(resumo) : Promise.reject()).then(() => cp.textContent = 'Copiado!').catch(() => cp.textContent = 'Copie manualmente o texto acima'); };
+}
+</script>
+</body>
+</html>
